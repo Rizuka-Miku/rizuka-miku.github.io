@@ -22,6 +22,7 @@ function slugify(value: string): string {
 export async function getOriginalSongs() {
   const entries = await getCollection('songs');
   return entries
+    .filter((entry) => entry.data.id !== '1')
     .map((entry) => ({
       ...entry.data,
       id: entry.data.id,
