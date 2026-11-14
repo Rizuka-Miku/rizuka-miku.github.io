@@ -1,0 +1,85 @@
+---
+const random = (seed: number) => {
+  const value = Math.sin(seed * 127.1) * 43758.5453
+  return value - Math.floor(value)
+}
+
+const stars = Array.from({ length: 100 }, (_, index) => ({
+  top: random(index * 3 + 1) * 100,
+  left: random(index * 3 + 2) * 100,
+  delay: random(index * 3 + 3) * -5,
+}))
+
+const meteors = Array.from({ length: 25 }, (_, index) => ({
+  top: random(index * 3 + 301) * 100,
+  left: random(index * 3 + 302) * 100,
+  delay: random(index * 3 + 303) * -10,
+}))
+---
+
+<div class="starfield pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+  {
+    stars.map((star) => (
+      <span
+        class="star"
+        style={`top:${star.top}%;left:${star.left}%;animation-delay:${star.delay}s`}
+      />
+    ))
+  }
+  {
+    meteors.map((meteor) => (
+      <span
+        class="meteor"
+        style={`top:${meteor.top}%;left:${meteor.left}%;animation-delay:${meteor.delay}s`}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .starfield {
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--star-color);
+    box-shadow: 0 0 4px var(--star-color);
+    animation: twinkle 5s ease-in-out infinite;
+  }
+
+  .meteor {
+    position: absolute;
+    width: 2px;
+    height: 32px;
+    background: linear-gradient(transparent, var(--star-color));
+    opacity: 0;
+    animation: shooting 10s linear infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes shooting {
+    0% { transform: translate(0, 0) rotate(45deg); opacity: 0; }
+    1% { opacity: 0.8; }
+    8% { transform: translate(-300px, 300px) rotate(45deg); opacity: 0; }
+    100% { transform: translate(-300px, 300px) rotate(45deg); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .star {
+      animation: none;
+      opacity: 0.7;
+    }
+
+    .meteor {
+      display: none;
+    }
+  }
+</style>

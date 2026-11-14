@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import Footer from '@/components/Footer.astro'
 import Header from '@/components/Header.astro'
 import ScrollToTop from '@/components/ScrollToTop.astro'
+import Starfield from '@/components/Starfield.astro'
 import {
   lyricsExcerpt,
   getOriginalSongs,
@@ -105,7 +106,7 @@ const breadcrumbSchema = {
   <main id="main" class="flex-1">
     <section class="relative isolate overflow-hidden bg-ink pt-20 text-white">
       <div class="moonlight pointer-events-none absolute inset-0 -z-10"></div>
-      <div class="starfield pointer-events-none absolute inset-0 -z-10"></div>
+      <Starfield />
 
       <div class="mx-auto max-w-5xl px-4 py-14 lg:px-6 lg:py-20">
         <nav aria-label="Breadcrumb" class="mb-8 text-sm text-white/60">
