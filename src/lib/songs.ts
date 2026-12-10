@@ -22,6 +22,7 @@ function slugify(value: string): string {
 export async function getOriginalSongs() {
   const entries = await getCollection('songs');
   return entries
+    .filter((entry) => entry.data.visible)
     .map((entry) => ({
       ...entry.data,
       id: entry.data.id,
@@ -29,9 +30,8 @@ export async function getOriginalSongs() {
       lyrics: entry.body ?? '',
     }))
     .sort((a, b) => {
-      const aIsNewest = a.id === '1';
-      const bIsNewest = b.id === '1';
-      if (aIsNewest !== bIsNewest) return aIsNewest ? 1 : -1;
+      const latestOrder = Number(a.latest) - Number(b.latest);
+      if (latestOrder !== 0) return latestOrder;
       return Number(a.id) - Number(b.id);
     });
 }

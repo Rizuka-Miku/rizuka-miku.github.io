@@ -13,6 +13,8 @@ export interface OriginalSong extends Song {
   id: string;
   slug: string;
   lyrics: string;
+  latest: boolean;
+  visible: boolean;
 }
 
 export type SongEntry = CollectionEntry<'songs'>;

@@ -8,6 +8,8 @@ const songs = defineCollection({
     description: z.string(),
     projectLink: z.string().url(),
     imageLink: z.string().url(),
+    latest: z.boolean().default(false),
+    visible: z.boolean().default(true),
   }),
 });
 
