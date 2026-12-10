@@ -29,8 +29,9 @@ export async function getOriginalSongs() {
       lyrics: entry.body ?? '',
     }))
     .sort((a, b) => {
-      if (a.id === '1') return 1;
-      if (b.id === '1') return -1;
+      const aIsNewest = a.id === '1';
+      const bIsNewest = b.id === '1';
+      if (aIsNewest !== bIsNewest) return aIsNewest ? 1 : -1;
       return Number(a.id) - Number(b.id);
     });
 }
