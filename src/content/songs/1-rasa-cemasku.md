@@ -2,8 +2,8 @@
 id: "1"
 title: "Rasa Cemasku"
 description: "1st Original Song Rizuka Miku"
-projectLink: "https://www.youtube.com/watch?v=D0YoypKJVwE"
-imageLink: "https://img.youtube.com/vi/D0YoypKJVwE/maxresdefault.jpg"
+projectLink: "https://www.youtube.com/watch?v=jQCXTH0W9Z0"
+imageLink: "https://img.youtube.com/vi/jQCXTH0W9Z0/maxresdefault.jpg"
 ---
 
 Apakah semua kan baik2 saja?  

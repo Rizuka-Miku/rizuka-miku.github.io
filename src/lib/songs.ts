@@ -22,14 +22,17 @@ function slugify(value: string): string {
 export async function getOriginalSongs() {
   const entries = await getCollection('songs');
   return entries
-    .filter((entry) => entry.data.id !== '1')
     .map((entry) => ({
       ...entry.data,
       id: entry.data.id,
       slug: SLUG_BY_ID[entry.data.id] ?? slugify(entry.data.title),
       lyrics: entry.body ?? '',
     }))
-    .sort((a, b) => Number(a.id) - Number(b.id));
+    .sort((a, b) => {
+      if (a.id === '1') return 1;
+      if (b.id === '1') return -1;
+      return Number(a.id) - Number(b.id);
+    });
 }
 
 export const coverSongs: Song[] = [...(coverSongData as Song[])].reverse();
